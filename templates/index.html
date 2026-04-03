@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div id="home" class="hero-section position-relative d-flex align-items-center">
+    <div class="container">
+        <div class="row align-items-center text-center text-md-start">
+
+            <div class="col-md-5 text-center mb-5 mb-md-0">
+                <div class="hero-img-wrapper">
+                    <img src="{{ url_for('static', filename='main_profile.png') }}" 
+                         alt="Rajian Hero" 
+                         class="profile-img main-hero-img shadow-lg">
+                </div>
+            </div>
+
+            <div class="col-md-7">
+                <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill mb-3 fw-bold">
+                    Available for Work
+                </span>
+
+                <h1 class="display-2 fw-bold mb-3 fs-1">
+                    Rajian Castronuevo
+                </h1>
+
+                <h2 class="h3 text-muted mb-4 fs-5">
+                    Technical Virtual Assistant
+                </h2>
+                
+                <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-md-start mb-5">
+                    <a href="https://calendar.google.com/calendar/u/0/r" class="btn btn-outline-dark btn-lg px-4 rounded-pill shadow-sm flex-grow-1 flex-md-grow-0">
+                        <i class="bi bi-calendar-event me-2"></i>Schedule a Call
+                    </a>
+
+                    <a href="{{ socials.github }}" target="_blank" 
+                       class="btn btn-outline-dark btn-lg px-4 rounded-pill shadow-sm flex-grow-1 flex-md-grow-0">
+                        <i class="bi bi-github me-2"></i>GitHub
+                    </a>
+
+                    <a href="#projects" class="btn btn-primary btn-lg px-4 rounded-pill shadow-sm flex-grow-1 flex-md-grow-0">
+                        View Projects <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+
+                </div>
+
+                <div class="row g-4 mt-2 justify-content-center justify-content-md-start">
+                    <div class="col-6 col-sm-4">
+                        <h4 class="fw-bold mb-0">2+</h4>
+                        <small class="text-muted text-uppercase">Years Work Exp.</small>
+                    </div>
+
+                    <div class="col-6 col-sm-4">
+                        <h4 class="fw-bold mb-0">8+</h4>
+                        <small class="text-muted text-uppercase">Projects</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="scrollIndicator" class="scroll-indicator d-none d-md-block">
+        <a href="#about" class="text-muted text-decoration-none d-flex flex-column align-items-center">
+            <small class="mb-1" style="font-size: 0.75rem; letter-spacing: 1px;">
+                Scroll Down
+            </small>
+            <i class="bi bi-chevron-down bounce"></i>
+        </a>
+    </div>
+</div> <div id="about" class="py-3 section-divider">
+    {% include 'about.html' %}
+</div>
+
+</div> <div id="experience" class="py-3">
+    {% include 'exp.html' %}
+</div>
+
+</div> <div id="tech-stack" class="py-3">
+    {% include 'tech_stack.html' %}
+</div>
+
+<div id="projects" class="py-3">
+    {% include 'projects_section.html' %}
+</div>
+
+<div id="contact" class="py-3 section-divider">
+    {% include 'collaboration.html' %}
+</div>
+
+<script>
+    if (history.scrollRestoration) {
+        history.scrollRestoration = 'manual';
+    }
+
+    window.onload = function() {
+        window.scrollTo(0, 0);
+    };
+
+    window.addEventListener('scroll', function() {
+        const indicator = document.getElementById('scrollIndicator');
+        if (indicator) {
+            indicator.style.opacity = window.scrollY > 50 ? '0' : '1';
+        }
+    });
+
+    window.addEventListener('hashchange', function() {
+        if (window.location.hash === '#home' || window.location.hash === '') {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    });
+</script>
+
+{% endblock %}

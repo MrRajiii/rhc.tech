@@ -1,0 +1,24 @@
+<section class="py-3 rounded-5" id="tech-stack" data-aos="fade-up">
+    <div class="container" style="max-width: 1000px;">
+        <div class="bg-white border rounded-4 shadow-sm p-4 p-md-5">
+            <h3 class="fw-bold mb-5 text-center">My Tech Stack</h3>
+        
+        {% for category, skills in skills_dict.items() %}
+            <div class="mb-5 px-md-4">
+                <h5 class="text-dark fw-bold mb-4 px-3 border-start border-primary border-4">
+                    {{ category }}
+                </h5>
+                <div class="d-flex flex-wrap gap-2 justify-content-start px-3">
+                    {% for skill in skills %}
+                    <div class="skill-tile px-3 py-2 bg-white border rounded-pill shadow-sm">
+                        <span class="fw-bold small text-uppercase" style="letter-spacing: 0.5px; font-size: 0.7rem;">
+                            {{ skill.name }}
+                        </span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endfor %}
+        </div>
+    </div>
+</section>

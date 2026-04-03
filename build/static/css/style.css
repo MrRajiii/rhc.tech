@@ -1,0 +1,387 @@
+/* --- General Styles --- */
+body {
+    font-family: 'Inter', sans-serif;
+    background: #fdfdfd;
+    color: #1a1a1a;
+    overflow-x: hidden;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.skill-tile {
+    transition: all 0.2s ease;
+    cursor: default;
+    border: 1px solid #e0e0e0 !important;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    /* Prevents text from wrapping inside the pill */
+}
+
+.skill-tile:hover {
+    background-color: #000 !important;
+    /* Black background on hover */
+    color: #fff !important;
+    /* White text on hover */
+    transform: translateY(-3px);
+    border-color: #000 !important;
+}
+
+
+.hero-section .container {
+    max-width: 1140px;
+}
+
+#home .row {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+/* Updated scroll logic to prevent jumping and navbar overlap */
+#home {
+    min-height: calc(100vh - 80px);
+    /* adjust based on navbar height */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+#home .container {
+    position: relative;
+    z-index: 2;
+}
+
+#about,
+#projects,
+#contact {
+    scroll-margin-top: 80px;
+    /* Standardizes the offset for all content sections */
+}
+
+.navbar {
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.8) !important;
+    border-bottom: 1px solid #eee;
+}
+
+.line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-height: 3em;
+}
+
+/* --- Hero & About Image Styling --- */
+.min-vh-100 {
+    min-height: 100vh !important;
+    display: flex;
+    width: 100%;
+}
+
+.hero-bio {
+    max-width: 600px;
+}
+
+.section-accent {
+    height: 3px;
+    opacity: 1;
+    background-color: #1a1a1a !important;
+}
+
+/* Replaced transform with margin to prevent refresh "flicker" */
+.hero-content-lift {
+    transform: none !important;
+    margin-top: 0px;
+}
+
+.hero-img-wrapper {
+    position: relative;
+    /* CRITICAL: Keeps the glow contained to the image */
+    display: inline-block;
+    /* Changed from flex to prevent stretching the glow */
+}
+
+.hero-img-wrapper::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120%;
+    height: 120%;
+    background: radial-gradient(circle, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0) 70%);
+    z-index: -1;
+    border-radius: 50%;
+}
+
+.main-hero-img {
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    border: 10px solid white !important;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.scroll-indicator {
+    position: absolute !important;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    margin: 0 !important;
+    /* Prevents accidental pushing */
+}
+
+.bounce {
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(-10px);
+    }
+
+    60% {
+        transform: translateY(-5px);
+    }
+}
+
+/* --- Card & UI Styles --- */
+.profile-img {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.glass-card {
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 16px;
+    transition: 0.3s;
+    overflow: hidden;
+}
+
+.glass-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+}
+
+.tech-card,
+.skill-item {
+    transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.tech-card:hover,
+.skill-item:hover {
+    transform: translateY(-10px);
+    border-color: #1a1a1a;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1) !important;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: #1a1a1a;
+    --bs-btn-border-color: #1a1a1a;
+    --bs-btn-hover-bg: #1a1a1a;
+    --bs-btn-hover-border-color: #1a1a1a;
+}
+
+.btn-primary {
+    background-color: #1a1a1a !important;
+    border-color: #1a1a1a !important;
+}
+
+.btn-primary:hover {
+    background-color: #333333 !important;
+    border-color: #333333 !important;
+}
+
+.see-more-link {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: #1a1a1a;
+    transition: 0.2s;
+}
+
+.see-more-link:hover {
+    text-decoration: underline;
+}
+
+.project-card-img {
+    height: 200px;
+    object-fit: cover;
+}
+
+.tool-badge {
+    background: #f4f4f5;
+    color: #1a1a1a;
+    border: 1px solid #e4e4e7;
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+/* --- Footer & Socials --- */
+.social-icon-btn {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    color: white;
+    transition: 0.3s;
+    font-size: 1.2rem;
+    text-decoration: none;
+}
+
+.social-icon-btn:hover {
+    background: #333333;
+    transform: translateY(-3px);
+}
+
+.footer-link {
+    color: #9a9a9aff;
+    text-decoration: none;
+    transition: 0.3s;
+    font-size: 0.95rem;
+}
+
+.footer-link:hover {
+    color: white;
+    padding-left: 5px;
+}
+
+/* --- Section Formatting --- */
+.section-divider {
+    border-top: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.border-end {
+    border-right: 1px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .display-2 {
+        font-size: 3.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .skill-tile {
+            padding: 6px 12px !important;
+            /* Slightly smaller padding for mobile */
+        }
+    
+    #tech-stack h5 {
+        font-size: 1rem;
+        margin-left: 10px;
+    }
+    .hero-section .btn {
+            width: 100%;
+            /* Makes buttons full width on mobile */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.5rem;
+        }
+    
+        /* This ensures they stay in a neat stack if the screen is very narrow */
+    .d-flex.flex-wrap.gap-3 {
+        flex-direction: column;
+        align-items: center;
+    }
+    .hero-bio {
+        max-width: 100%;
+        margin: 0 auto;
+    }
+
+    .hero-content-lift {
+        transform: none !important;
+        margin-top: 2rem;
+        padding-bottom: 3rem;
+    }
+
+    .display-2 {
+        font-size: 2.8rem;
+    }
+
+    .text-md-start {
+        text-align: center !important;
+    }
+
+    .justify-content-md-start {
+        justify-content: center !important;
+    }
+
+    .main-hero-img {
+        max-width: 260px;
+        border-width: 6px !important;
+    }
+
+    .border-end {
+        border-right: none !important;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
+        padding-bottom: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+}
+
+/* Minimalist Card & Project Styles */
+.minimal-card,
+.project-card-minimal,
+.project-entry {
+    background: #ffffff;
+    border: 1px solid #f0f0f0;
+    border-radius: 12px;
+    transition: all 0.25s ease;
+}
+
+.minimal-card:hover,
+.project-card-minimal:hover,
+.project-entry:hover {
+    border-color: #1a1a1a;
+    background-color: #fafafa;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.slug-badge,
+.slug-tag,
+.repo-slug {
+    display: inline-block;
+    background-color: #f1f3f5;
+    color: #6c757d;
+    padding: 3px 12px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-family: monospace;
+    border: 1px solid #ececec;
+}
+
+.verified-badge-inline {
+    color: #1a1a1a;
+    font-size: 0.9rem;
+    margin-left: 6px;
+    display: inline-flex;
+    align-items: center;
+}
