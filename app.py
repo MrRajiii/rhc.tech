@@ -12,7 +12,7 @@ PROJECTS = [
     },
     {
         'title': 'Legacy Auto',
-        'desc': 'A high-performance web application designed for real estate firms to showcase property listings, manage architectural portfolios, and capture potential leads through integrated inquiry forms.',
+        'desc': '(ONGOING PROJECT)A robust e-commerce platform built for automotive parts',
         'tools': ['Flutter', 'Dart', 'Firebase', 'Material Design 3'],
         'repo_url': 'https://auto-shop-web.web.app'
     }
