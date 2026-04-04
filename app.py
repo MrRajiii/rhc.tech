@@ -7,9 +7,14 @@ PROJECTS = [
     {
         'title': 'RSB Corp',
         'desc': 'A high-performance web application designed for real estate firms to showcase property listings, manage architectural portfolios, and capture potential leads through integrated inquiry forms.',
-        'image': 'real_estate_web.png',
         'tools': ['Flutter', 'Dart', 'Firebase', 'Google Maps API', 'Material Design 3'],
-        'repo_url': 'https://rsb-corp.web.app/'
+        'repo_url': 'https://rsb-corp.web.app'
+    },
+    {
+        'title': 'Legacy Auto',
+        'desc': 'A high-performance web application designed for real estate firms to showcase property listings, manage architectural portfolios, and capture potential leads through integrated inquiry forms.',
+        'tools': ['Flutter', 'Dart', 'Firebase', 'Material Design 3'],
+        'repo_url': 'https://auto-shop-web.web.app'
     }
 ]
 
